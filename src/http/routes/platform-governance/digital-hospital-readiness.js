@@ -3,6 +3,10 @@
 const ROUTE_SEGMENT_ID = "platform-governance-05";
 const SUBDOMAIN = "digital-hospital-readiness";
 
+function appendDeploymentEvidence(markdown, evidence) {
+  return evidence ? `${markdown}\n- 部署制品证据 ${evidence.code}\n` : markdown;
+}
+
 function createRouteSegment(runtime) {
   const { buildCapabilityMap, buildPlatformBlockerRegister, buildPlatformGoLiveSlices, buildPlatformServiceOrderCenter, buildPlatformStandardsLedgerDetail, buildPlatformStandardsLedgers, buildReleaseArtifactManifest, buildReleaseReport, buildSiteLaunchEvidenceDashboard, buildSiteReadinessPack, buildSiteTemplateReadmes, collectJson, readDatabase, renderCapabilityMapMarkdown, renderPlatformGoLiveSlicesMarkdown, renderPlatformStandardsLedgerDetailMarkdown, renderPlatformStandardsLedgersMarkdown, requireApiRole, sendJson, sendText, upsertSiteLaunchEvidence } = runtime;
   return {
@@ -45,18 +49,19 @@ function createRouteSegment(runtime) {
       if (req.method === "GET" && url.pathname === "/api/release-report") {
         const user = requireApiRole(req, res, ["commission"], "/api/release-report");
         if (!user) return true;
-        sendJson(res, 200, buildReleaseReport({ data: readDatabase(), env: process.env, profile: "demo" }));
+        sendJson(res, 200, buildReleaseReport({ data: readDatabase(), env: process.env, profile: "demo", reportMode: "runtime" }));
         return true;
       }
 
       if (req.method === "GET" && url.pathname === "/api/production-cutover-checklist") {
         const user = requireApiRole(req, res, ["commission"], "/api/production-cutover-checklist");
         if (!user) return true;
-        const releaseReport = buildReleaseReport({ data: readDatabase(), env: process.env, profile: "demo" });
+        const releaseReport = buildReleaseReport({ data: readDatabase(), env: process.env, profile: "demo", reportMode: "runtime" });
         sendJson(res, 200, {
           ok: releaseReport.productionCutover.every((item) => item.passed),
           generatedAt: releaseReport.generatedAt,
           profile: releaseReport.profile,
+          deploymentEvidence: releaseReport.deploymentEvidence,
           summary: {
             total: releaseReport.productionCutover.length,
             passed: releaseReport.productionCutover.filter((item) => item.passed).length,
@@ -70,8 +75,8 @@ function createRouteSegment(runtime) {
       if (req.method === "GET" && url.pathname === "/api/release-artifact-manifest") {
         const user = requireApiRole(req, res, ["commission"], "/api/release-artifact-manifest");
         if (!user) return true;
-        const releaseReport = buildReleaseReport({ data: readDatabase(), env: process.env, profile: "demo" });
-        sendJson(res, 200, buildReleaseArtifactManifest({ releaseReport }));
+        const releaseReport = buildReleaseReport({ data: readDatabase(), env: process.env, profile: "demo", reportMode: "runtime" });
+        sendJson(res, 200, { ...buildReleaseArtifactManifest({ releaseReport }), deploymentEvidence: releaseReport.deploymentEvidence });
         return true;
       }
 
@@ -79,14 +84,14 @@ function createRouteSegment(runtime) {
         const user = requireApiRole(req, res, ["commission"], "/api/platform/capability-map");
         if (!user) return true;
         const data = readDatabase();
-        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo" });
+        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo", reportMode: "runtime" });
         const manifest = buildReleaseArtifactManifest({ releaseReport });
         const capabilityMap = buildCapabilityMap({ data, manifest });
         if (url.searchParams.get("format") === "markdown") {
-          sendText(res, 200, renderCapabilityMapMarkdown(capabilityMap), "text/markdown; charset=utf-8");
+          sendText(res, 200, appendDeploymentEvidence(renderCapabilityMapMarkdown(capabilityMap), releaseReport.deploymentEvidence), "text/markdown; charset=utf-8");
           return true;
         }
-        sendJson(res, 200, capabilityMap);
+        sendJson(res, 200, { ...capabilityMap, deploymentEvidence: releaseReport.deploymentEvidence });
         return true;
       }
 
@@ -94,10 +99,10 @@ function createRouteSegment(runtime) {
         const user = requireApiRole(req, res, ["commission"], "/api/platform/blocker-register");
         if (!user) return true;
         const data = readDatabase();
-        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo" });
+        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo", reportMode: "runtime" });
         const manifest = buildReleaseArtifactManifest({ releaseReport });
         const capabilityMap = buildCapabilityMap({ data, manifest });
-        sendJson(res, 200, buildPlatformBlockerRegister(data, capabilityMap));
+        sendJson(res, 200, { ...buildPlatformBlockerRegister(data, capabilityMap), deploymentEvidence: releaseReport.deploymentEvidence });
         return true;
       }
 
@@ -113,15 +118,15 @@ function createRouteSegment(runtime) {
         const user = requireApiRole(req, res, ["commission"], "/api/platform/go-live-slices");
         if (!user) return true;
         const data = readDatabase();
-        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo" });
+        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo", reportMode: "runtime" });
         const manifest = buildReleaseArtifactManifest({ releaseReport });
         const capabilityMap = buildCapabilityMap({ data, manifest });
         const goLiveSlices = buildPlatformGoLiveSlices(data, capabilityMap);
         if (url.searchParams.get("format") === "markdown") {
-          sendText(res, 200, renderPlatformGoLiveSlicesMarkdown(goLiveSlices), "text/markdown; charset=utf-8");
+          sendText(res, 200, appendDeploymentEvidence(renderPlatformGoLiveSlicesMarkdown(goLiveSlices), releaseReport.deploymentEvidence), "text/markdown; charset=utf-8");
           return true;
         }
-        sendJson(res, 200, goLiveSlices);
+        sendJson(res, 200, { ...goLiveSlices, deploymentEvidence: releaseReport.deploymentEvidence });
         return true;
       }
 
@@ -129,14 +134,14 @@ function createRouteSegment(runtime) {
         const user = requireApiRole(req, res, ["commission"], "/api/platform/standards-ledgers");
         if (!user) return true;
         const data = readDatabase();
-        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo", skipPlatformStandardsLedgers: true });
+        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo", reportMode: "runtime", skipPlatformStandardsLedgers: true });
         const manifest = buildReleaseArtifactManifest({ releaseReport });
         const standardsLedgers = buildPlatformStandardsLedgers(data, { manifest });
         if (url.searchParams.get("format") === "markdown") {
-          sendText(res, 200, renderPlatformStandardsLedgersMarkdown(standardsLedgers), "text/markdown; charset=utf-8");
+          sendText(res, 200, appendDeploymentEvidence(renderPlatformStandardsLedgersMarkdown(standardsLedgers), releaseReport.deploymentEvidence), "text/markdown; charset=utf-8");
           return true;
         }
-        sendJson(res, 200, standardsLedgers);
+        sendJson(res, 200, { ...standardsLedgers, deploymentEvidence: releaseReport.deploymentEvidence });
         return true;
       }
 

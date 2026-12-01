@@ -665,6 +665,16 @@
         "获批后先基线与真实浏览器RED，最小DOM/createElement/textContent/replaceChildren变更后GREEN；保留真正失败，不声称所有新断言原先均失败。原dashboard静态摘要、安全inventory/断言、隔离分区、文档事实与三套完整E2E、源独审/冻结/18串行及最终独审均须真实执行，不能预填通过；需第18文件/API/授权/schema/共享端口/CSP enforcement变化停并另批。",
         "不依赖或消费OBS01–08/GS03 S01–S09真实签署，不解除OPS040/SEC016开放高风险，不实施OPS059或改变Proposed ADR、数据库及生产六域NO-GO。专业由用户协调，任何未来业务/生产准入仍独立签署。"
       ]
+    },
+    {
+      "id": "REQ-OPS-060",
+      "title": "部署期发布报告读取已验证制品证据",
+      "sourceType": "user-approved-runtime-release-gap",
+      "sourceRef": "USER-COMPLETE-PRELAUNCH-GAPS-20261201",
+      "acceptance": [
+        "部署报告核对受控 manifest 字节摘要、发布身份、制品摘要及当前运行物料，失败返回有界结构化阻断",
+        "仓库构建和严格生产预检保持源码验证，八条既有认证读取入口在无 Git 运行环境保留业务投影与固定生产阻断"
+      ]
     }
   ],
   "regulatoryControls": [
@@ -1255,6 +1265,14 @@
       "owner": "T02",
       "mitigation": "候选边界五函数/三数组，真实完整页面五容器与Safe URL浏览器回归；遗留三个派生子树及其他46个该资产HTML occurrence仍开放。预期净减/指纹与当前E2E事实须实际核验，T02/T00顺序单写、Accepted追踪及人工高风险PLAN和专项批准先行，不改CSP/CI或借用专业签署。仅规划未实施，原SEC004整体风险和六域NO-GO保持。",
       "status": "open"
+    },
+    {
+      "id": "RISK-OPS-060",
+      "title": "运行期构建证据错绑或被误判为上线许可",
+      "level": "高",
+      "owner": "T00",
+      "mitigation": "固定白名单投影、独立摘要注入、已验证构建物料和冻结范围校验、缺证失败关闭。正式环境端到端验收与部署制品装配独立保留。",
+      "status": "open"
     }
   ],
   "decisions": [
@@ -1350,6 +1368,14 @@
       "path": "docs/adr/2026-08-23-playwright-e2e-isolation-and-browser-policy.md",
       "reviewDue": "2027-02-23",
       "effectiveScope": "既有Accepted Chromium、在线阻断SW、独占临时服务与PWA隔离回归，不改CI/预算；本轮只补机器追踪，SEC019仍待批准，复核日仅T00提醒不是重新批准/有效期延长或专业签署",
+      "supersedes": []
+    },
+    {
+      "id": "ADR-PRODUCTION-RELEASE-SCOPE-20260826",
+      "path": "docs/adr/2026-08-26-production-release-scope-freeze.md",
+      "status": "Accepted",
+      "reviewDue": "2027-02-26",
+      "effectiveScope": "既有首发范围冻结决定。源码推导校验属于 CI 和构建期。运行期展示绑定当前制品的构建证据，生产准入独立。",
       "supersedes": []
     }
   ],
@@ -1737,6 +1763,12 @@
       "kind": "test-only-referral-retired-idle-connection-isolation-and-fail-closed-response",
       "path": "test/referral-release-data-scope.test.js",
       "command": "node --test --test-reporter=tap --test-concurrency=1 test/referral-release-data-scope.test.js"
+    },
+    {
+      "id": "TEST-OPS-060-RUNTIME-DEPLOYMENT-EVIDENCE",
+      "kind": "runtime-deployment-evidence-readonly",
+      "path": "test/runtime-deployment-evidence.test.js",
+      "command": "node --test --test-concurrency=1 test/runtime-deployment-evidence.test.js"
     }
   ],
   "evidence": [
@@ -2579,7 +2611,8 @@
         "GOV-002",
         "OPS-015",
         "OPS-017",
-        "OPS-018"
+        "OPS-018",
+        "OPS-060"
       ],
       "evidenceIds": [
         "EVD-GOV-001",
@@ -6279,6 +6312,78 @@
         "reason": "当前仅规划；未来局部浏览器DOM替换不新增API、命令、存储或独立生产运行能力，专业/现场观测和生产准入不由此关闭"
       },
       "runtimeCapability": false
+    },
+    {
+      "id": "OPS-060",
+      "title": "无 Git 发布报告与部署制品证据装配",
+      "ownerProcess": "T00",
+      "integrationOwner": "T00",
+      "taskStatus": "验证中",
+      "capabilityStatus": "已实现",
+      "riskLevel": "高",
+      "approval": {
+        "state": "approved",
+        "mode": "accepted-adr-human-review-special-validation",
+        "ref": "USER-COMPLETE-PRELAUNCH-GAPS-20261201",
+        "approvedScope": "按既有 Accepted 首发范围冻结，限域实施八个只读报告入口的部署证据装配及本地验证。"
+      },
+      "requirementIds": [
+        "REQ-OPS-060"
+      ],
+      "regulatoryControlIds": [
+        "REG-GOV-001"
+      ],
+      "riskIds": [
+        "RISK-OPS-060"
+      ],
+      "decisionIds": [
+        "ADR-PRODUCTION-RELEASE-SCOPE-20260826"
+      ],
+      "dependencies": [],
+      "affectedModules": [
+        "release-report",
+        "production-deployment-package",
+        "http-governance-report"
+      ],
+      "dataSensitivity": "受控部署清单与摘要只读校验，HTTP 仅返回状态、原因代码和已核验的发布身份，不透传清单或本机路径。",
+      "acceptanceCriteria": [
+        "源码构建和严格预检保留原门禁。部署读取使用绑定发布编号和制品摘要的清单与独立字节 pin。",
+        "验证有效、缺失、错绑、篡改与无 Git HTTP 路径。失败原因稳定且生产准入保持 NO-GO。"
+      ],
+      "testIds": [
+        "TEST-OPS-060-RUNTIME-DEPLOYMENT-EVIDENCE"
+      ],
+      "evidenceIds": [],
+      "rollback": "仅撤 OPS-060 的源、测试和治理增量及运行期展示配置，保留原构建产物、发布证据与专业结论。",
+      "unresolved": [
+        "现场部署方须注入独立构建清单摘要；真实安装闭包与六域验收仍需验证。",
+        "受保护主线集成待独审和门禁。"
+      ],
+      "worktree": ".codex-platform-worktrees/process-v2/t00-runtime-release-evidence-20261201",
+      "branch": "process/t00-runtime-release-evidence-20261201",
+      "planRef": "ROADMAP.md#ops-060-无-git-发布报告证据装配",
+      "writeScopes": [
+        "src/http/runtime-deployment-evidence.js",
+        "test/runtime-deployment-evidence.test.js",
+        "scripts/release-report.js",
+        "scripts/production-deployment-package.js",
+        "src/http/routes/runtime.js",
+        "src/http/routes/platform-governance/digital-hospital-readiness.js",
+        "docs/production-deployment-automation.md",
+        "deploy/platform-production-adapters.env.template",
+        "ROADMAP.md",
+        "config/lifecycle-governance.json",
+        "CURRENT_ARCHITECTURE.md",
+        "API_MAP.md",
+        "DEPENDENCY_MAP.md",
+        "MODULE_MAP.md"
+      ],
+      "observability": {
+        "applicable": true,
+        "runbook": "docs/production-deployment-automation.md",
+        "healthCheck": "既有 commission 报告入口返回 productionDeploymentPackage.verification.code，缺证阻断"
+      },
+      "runtimeCapability": true
     }
   ],
   "gateTiers": [

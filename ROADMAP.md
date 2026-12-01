@@ -1,5 +1,13 @@
 # 工程治理路线图
 
+## OPS-060 无 Git 发布报告证据装配
+
+工作起点为 57210a5c 的本地叠加分支。T00 负责集成与发布报告验证，依据既有首发范围冻结 Accepted 决定，将部署报告读路径改为消费构建清单。
+
+对清单字节做独立 SHA-256 校验，并核对 releaseId、artifactDigest、冻结范围和当前部署文件。缺失、篡改或错绑时返回结构化阻断。现有报告汇总正常返回，其部署证据检查失败，生产继续 NO-GO。
+
+从仓库回归构建期原行为，在不含 Git 的合成运行环境核验 HTTP 授权、证据缺失和有效证据两条路径。回滚与受保护集成范围见生命周期台账。
+
 ## 2026-10-30 TEST040/041台账收口与下一独立候选
 
 批准范围仅 `ROADMAP.md` 与 `config/lifecycle-governance.json`，来源 `USER-TEST040-TEST041-CLOSEOUT-NEXT-INDEPENDENT-PLAN-2026-10-30`。T00协调者单写，两个分析角色只读梳理，独审只读。新树 `process/t00-test040-test041-closeout-next-plan-20261030` 由 process:plan/create 从fresh origin/main@8537a15c259f42b34f60541fa8dec5b2495b4002建立；旧40a、ce冻结树与封存不改。当前实际本地.codex/config.toml不存在，角色按显式配置，不宣称继承或切换。

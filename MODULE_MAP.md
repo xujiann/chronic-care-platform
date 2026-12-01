@@ -1,5 +1,9 @@
 # MODULE MAP — 主线模块地图
 
+## OPS-060 运行部署证据模块
+
+`src/http/runtime-deployment-evidence.js` 负责只读清单的字节摘要与发布身份绑定及安全投影。`scripts/production-deployment-package.js` 的文件和范围验证复用原合同，源码权威仅在构建入口装载。
+
 ## 2026-10-19 规划交付收口与原任务单写准入材料
 
 PR360冻结08d77fac与main79332887同tree2041245b，双轮CI各attempt1九成功、保护未变；仅旧高风险PLAN规划交付闭合。最终证据186绑定及SHA、当前实施准入P01–P06和受控材料集中清单见ROADMAP本次收口节；不新建平行PLAN/签署工具或运行组件。

@@ -1,5 +1,9 @@
 # CURRENT ARCHITECTURE — 主线现状地图
 
+## OPS-060 部署环境发布报告
+
+构建/CLI 在仓库检查冻结范围和文件完整性。部署模式的 HTTP 报告使用受独立 SHA-256 固定的构建清单，绑定当前发布身份与制品并核对当前文件。缺失或不一致返回明确的阻断原因，生产保持 `NO-GO`。
+
 ## 2026-10-19 高风险PLAN规划发布收口与实施准入缺口
 
 PR360已将冻结08d77fac保护squash合入main79332887，同tree2041245b、parent5a1ac2f5；PR39208104596/main39209507509各attempt1九成功、各4075pass/45skip、独立PG45零skip/Chromium76/审计通过。保护与rulesets未变，网络读取失败原件保留、无CIrerun；Pages仅静态。186绑定旧发布证据及SHA见ROADMAP本次收口节，只证明旧规划交付，不替本轮或现场验收。

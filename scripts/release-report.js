@@ -55,6 +55,7 @@ const { buildReport: buildPhysicalExaminationStandaloneReadiness } = require("./
 const { buildHealthDashboardSummary, buildPriorityApplicationTemplates, renderMarkdown: renderHealthDashboardMarkdown } = require("./health-dashboard-summary");
 const { buildHybridDeploymentReadinessReport, renderMarkdown: renderHybridDeploymentMarkdown } = require("./hybrid-deployment-readiness");
 const { buildProductionDeploymentPackage, verifyProductionDeploymentPackage, renderMarkdown: renderProductionDeploymentMarkdown } = require("./production-deployment-package");
+const { readRuntimeDeploymentEvidence } = require("../src/http/runtime-deployment-evidence");
 const { buildIdentityContract, renderMarkdown: renderIdentityContractMarkdown } = require("./identity-contract");
 const { buildIntegrationReadinessReport, renderMarkdown: renderIntegrationReadinessMarkdown } = require("./integration-readiness");
 const { buildObjectStorageReadiness, renderMarkdown: renderObjectStorageMarkdown } = require("./object-storage-readiness");
@@ -648,6 +649,9 @@ function hybridDeploymentChecks(hybridDeploymentReadiness) {
 }
 
 function productionDeploymentPackageChecks(deploymentPackage) {
+  if (deploymentPackage.source === "build-verified-manifest") {
+    return [check("deploymentPackage:readiness", deploymentPackage.ok, deploymentPackage.verification.code, "error", "deployment")];
+  }
   return [
     check("deploymentPackage:readiness", deploymentPackage.ok && deploymentPackage.verification?.ok, deploymentPackage.ok && deploymentPackage.verification?.ok ? "immutable deployment package and integrity verification passed" : "deployment package or integrity verification failed", "error", "deployment"),
     check("deploymentPackage:secretBoundary", deploymentPackage.secretContract?.valuesPersisted === false && deploymentPackage.secretContract?.variables?.every((item) => !("value" in item)), `${deploymentPackage.secretContract?.variables?.length || 0} secret references; no values persisted`, "error", "deployment"),
@@ -1476,6 +1480,17 @@ function commandChecks(runCommands) {
   ].map((item) => check(`command:${item.command}`, item.passed, item.passed ? "passed" : item.stderr || item.stdout, "error", "commands"));
 }
 
+function releaseReportDeploymentPackage(options) {
+  const env = options.env || process.env;
+  const deployed = ["production", "staging", "validation"].includes(env.NODE_ENV)
+    || Boolean(env.DEPLOYMENT_RELEASE_ID || env.DEPLOYMENT_ARTIFACT_DIGEST || env.DEPLOYMENT_PACKAGE_MANIFEST_SHA256 || env.PRODUCTION_DEPLOYMENT_PACKAGE_FILE);
+  if (options.reportMode === "runtime" && (deployed || !fs.existsSync(path.join(ROOT, ".git")))) {
+    return readRuntimeDeploymentEvidence({ root: ROOT, env, verifyPackage: verifyProductionDeploymentPackage });
+  }
+  const manifest = buildProductionDeploymentPackage();
+  return { ...manifest, verification: verifyProductionDeploymentPackage(manifest) };
+}
+
 function buildReleaseReport(options = {}) {
   const pkg = options.pkg || readJson("package.json");
   const data = options.data || readJson("data/db.json");
@@ -1593,8 +1608,7 @@ function buildReleaseReport(options = {}) {
   const evaluationEvidence = buildEvaluationEvidenceReport({ data });
   const environmentMatrix = buildEnvironmentMatrixReport({ data, pkg });
   const hybridDeploymentReadiness = buildHybridDeploymentReadinessReport({ data, pkg });
-  const productionDeploymentPackage = buildProductionDeploymentPackage();
-  productionDeploymentPackage.verification = verifyProductionDeploymentPackage(productionDeploymentPackage);
+  const productionDeploymentPackage = releaseReportDeploymentPackage(options);
   const healthDashboard = buildHealthDashboardSummary({ data });
   const priorityApplicationTemplates = buildPriorityApplicationTemplates({ data });
   const maternalChildReadiness = buildMaternalChildReadinessReport({ data, packageSource: JSON.stringify(pkg) });
@@ -1818,6 +1832,13 @@ function buildReleaseReport(options = {}) {
     environmentMatrix,
     hybridDeploymentReadiness,
     productionDeploymentPackage,
+    ...(productionDeploymentPackage.source === "build-verified-manifest" && {
+      deploymentEvidence: {
+        ok: productionDeploymentPackage.ok,
+        code: productionDeploymentPackage.verification.code,
+        productionReady: false
+      }
+    }),
     healthDashboard,
     priorityApplicationTemplates,
     maternalChildReadiness,
