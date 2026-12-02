@@ -56,13 +56,15 @@ function readManifest(file) {
   }
 }
 
-function canonicalPackagePath(relative) {
-  if (typeof relative !== "string" || relative.length < 1 || relative.length > 512) return false;
-  if (path.posix.normalize(relative) !== relative || path.isAbsolute(relative) || path.win32.isAbsolute(relative)) return false;
-  return relative.split("/").every((segment) => segment !== "." && segment !== ".."
-    && !segment.endsWith(".")
-    && !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i.test(segment)
-    && SEGMENT.test(segment));
+function canonicalPackageSegments(relative) {
+  if (typeof relative !== "string" || relative.length < 1 || relative.length > 512) return null;
+  const segments = relative.split("/");
+  // Nonempty ASCII segments exclude absolute paths, extra separators, and drive prefixes.
+  for (const segment of segments) {
+    if (!SEGMENT.test(segment) || segment.endsWith(".")
+      || /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i.test(segment)) return null;
+  }
+  return segments;
 }
 
 function regularPackageFiles(root, files) {
@@ -70,13 +72,14 @@ function regularPackageFiles(root, files) {
   const seen = new Set();
   let total = 0;
   for (const file of files) {
-    if (!file || typeof file !== "object" || Array.isArray(file)
-      || !canonicalPackagePath(file.path) || seen.has(file.path.toLowerCase())
-      || !Number.isSafeInteger(file.size) || file.size < 0 || file.size > MAX_RUNTIME_FILE_BYTES
+    if (!file || typeof file !== "object" || Array.isArray(file)) return false;
+    const segments = canonicalPackageSegments(file.path);
+    if (!segments || !Number.isSafeInteger(file.size) || file.size < 0 || file.size > MAX_RUNTIME_FILE_BYTES
       || typeof file.sha256 !== "string" || !FILE_HASH.test(file.sha256)) return false;
-    seen.add(file.path.toLowerCase());
+    const key = file.path.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
     let current = root;
-    const segments = file.path.split("/");
     try {
       for (let index = 0; index < segments.length; index += 1) {
         current = path.join(current, segments[index]);

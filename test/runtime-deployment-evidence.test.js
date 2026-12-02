@@ -144,7 +144,11 @@ test("rejects package paths and quantities before invoking a path-reading verifi
   let calls = 0;
   const verify = () => { calls += 1; return { ok: true }; };
   const original = f.manifest.artifact.files[0];
-  for (const unsafe of ["../outside.js", "/etc/passwd", "src//runtime.js", "src/./runtime.js", "src\\runtime.js", "C:/outside.js", "src/../runtime.js", "src/runtime.js.", "src/CON.txt", "src/lpt1.js"]) {
+  for (const unsafe of [
+    "../outside.js", "/etc/passwd", "//host/share/file.js", "src//runtime.js", "src/runtime.js/",
+    "src/./runtime.js", "src\\runtime.js", "C:/outside.js", "C:relative.js", "src/../runtime.js",
+    "src/runtime.js.", "src/CON.txt", "src/lpt1.js", "src/文件.js", "src/runtime.js\n"
+  ]) {
     f.manifest.artifact.files = [{ ...original, path: unsafe }];
     f.write();
     failed(read(f, verify), "PACKAGE_FILES_INVALID");
