@@ -1,7 +1,7 @@
 {
   "schemaVersion": "production-cutover-action-definitions-v2",
-  "asOf": "2026-08-23",
-  "reviewAfter": "2026-11-23",
+  "asOf": "2026-12-02",
+  "reviewAfter": "2027-03-02",
   "policy": {
     "defaultDecision": "NO-GO",
     "definitionStatusIsAuthoritative": false,

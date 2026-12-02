@@ -119,7 +119,7 @@ function passingSoftwareOptions(manifest, registry) {
 }
 
 function verifiedCutoverActionOptions(manifest) {
-  const register = loadCutoverActionRegister();
+  const register = { ...loadCutoverActionRegister(), asOf: "2026-08-23", reviewAfter: "2026-11-23" };
   const actions = [...register.cutoverActions, ...register.evidenceActions];
   return {
     now: "2026-08-23T08:00:00.000Z",

@@ -6343,6 +6343,7 @@
       "affectedModules": [
         "release-report",
         "production-deployment-package",
+        "production-cutover-action-register",
         "http-governance-report"
       ],
       "dataSensitivity": "受控部署清单与摘要只读校验，HTTP 仅返回状态、原因代码和已核验的发布身份，不透传清单或本机路径。",
@@ -6365,6 +6366,9 @@
       "writeScopes": [
         "src/http/runtime-deployment-evidence.js",
         "test/runtime-deployment-evidence.test.js",
+        "config/production-cutover-actions.json",
+        "test/production-cutover-action-register.test.js",
+        "test/production-preflight.test.js",
         "scripts/release-report.js",
         "scripts/production-deployment-package.js",
         "src/http/routes/runtime.js",

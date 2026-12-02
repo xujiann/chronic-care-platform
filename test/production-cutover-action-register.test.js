@@ -26,6 +26,10 @@ const {
 
 const NOW = "2026-08-23T08:00:00.000Z";
 
+function registerFixture() {
+  return { ...loadRegister(), asOf: "2026-08-23", reviewAfter: "2026-11-23" };
+}
+
 function manifestFixture() {
   return { releaseId: "release-20260823", artifact: { digest: `sha256:${"a".repeat(64)}` } };
 }
@@ -59,7 +63,7 @@ function createSignedActionFixture(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "cutover-action-evidence-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const manifest = manifestFixture();
-  const register = loadRegister();
+  const register = registerFixture();
   const actions = [...register.cutoverActions, ...register.evidenceActions];
   const keys = ACTION_REQUIRED_ROLES.map((role, index) => ({
     role,
@@ -154,7 +158,7 @@ function createSignedActionFixture(t) {
 
 test("committed production cutover register contains definitions only and is always NO-GO", () => {
   const register = loadRegister();
-  const report = buildActionRegisterReport(register, { now: NOW });
+  const report = buildActionRegisterReport(register, { now: `${register.asOf}T08:00:00.000Z` });
 
   assert.equal(report.ok, true);
   assert.equal(report.status, "definitions-only-no-go");
@@ -166,7 +170,7 @@ test("committed production cutover register contains definitions only and is alw
 });
 
 test("editing committed definitions to claim verified never creates production readiness", () => {
-  const register = structuredClone(loadRegister());
+  const register = registerFixture();
   [...register.cutoverActions, ...register.evidenceActions].forEach((item) => { item.status = "verified"; });
   const report = buildActionRegisterReport(register, { now: NOW });
 
@@ -177,7 +181,7 @@ test("editing committed definitions to claim verified never creates production r
 });
 
 test("missing actions, stale definitions or embedded credentials fail structural validation", () => {
-  const register = structuredClone(loadRegister());
+  const register = registerFixture();
   register.cutoverActions.pop();
   register.reviewAfter = "2026-08-22";
   register.credential = "must-not-exist";
@@ -190,7 +194,7 @@ test("missing actions, stale definitions or embedded credentials fail structural
 });
 
 test("effective status stays blocked without an external verifier even when records are present", async () => {
-  const register = loadRegister();
+  const register = registerFixture();
   const manifest = manifestFixture();
   const records = Object.fromEntries(
     [...register.cutoverActions, ...register.evidenceActions].map((action) => [action.id, { signedEnvelope: "opaque" }])
@@ -205,7 +209,7 @@ test("effective status stays blocked without an external verifier even when reco
 });
 
 test("externally verified current release-bound decisions derive all effective statuses", async () => {
-  const register = loadRegister();
+  const register = registerFixture();
   const manifest = manifestFixture();
   const records = Object.fromEntries(
     [...register.cutoverActions, ...register.evidenceActions].map((action) => [action.id, { actionId: action.id }])
@@ -241,7 +245,7 @@ test("release drift expiry future timestamps role overlap and duplicate signers 
   ];
   for (const [name, override] of cases) {
     await t.test(name, async () => {
-      const register = loadRegister();
+      const register = registerFixture();
       const manifest = manifestFixture();
       const action = register.cutoverActions[0];
       const actualOverride = override === null ? { verifierRole: action.owner } : override;
@@ -259,7 +263,7 @@ test("release drift expiry future timestamps role overlap and duplicate signers 
 });
 
 test("verifier failures are redacted to a stable code", async () => {
-  const register = loadRegister();
+  const register = registerFixture();
   const manifest = manifestFixture();
   const action = register.cutoverActions[0];
   const report = await buildEffectiveActionReport(register, {
