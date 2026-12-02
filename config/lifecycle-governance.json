@@ -648,6 +648,33 @@
         "源独审后冻结准确commit/tree及执行器，全部18项门禁从新组合重新串行执行，不复用原15项或两次单文件诊断作为新门禁通过；失败立即停并保存原件，有新机制证据才按获批四文件修正/重审/重冻/重新验证，不运行直到绿的自动循环。",
         "最终独审同时复核边界、源/助手/日志摘要、真实计数、环境跳过与历史失败；不能因一次组合绿色声称原失败根因已确定或测试完全稳定。专业签署由用户协调；push/merge/OPS059/production仍另批。"
       ]
+    },
+    {
+      "id": "REQ-SEC-019",
+      "title": "治理驾驶舱顶层摘要五处可信渲染",
+      "sourceType": "approved-intake-only-candidate-not-implementation",
+      "sourceRef": "USER-TEST040-TEST041-CLOSEOUT-NEXT-INDEPENDENT-PLAN-2026-10-30; PENDING-SEC019-SEVENTEEN-FILE-HIGH-RISK-IMPLEMENTATION",
+      "acceptance": [
+        "当前只登记高风险待审批PLAN；不实施任何未来17文件变更，不创建T02域树，不登记实测测试/证据，现有Accepted ADR机器追踪不构成新片批准。",
+        "边界为health-dashboard.js的renderApplications/renderTemplates/renderRisks/renderActions/renderFilterOptions，顶层summary.applications/risks/openActions共五HTML sink；过滤器先于四面渲染，应用id/name必须一起安全处理，保留ready标志的既有同summary重绘语义。静态字符串插值只说明数据到HTML边界，不等于已实测脚本执行或XSS。",
+        "未来准确17文件按writeScopes执行；T02单写页面与新增spec两文件，源及浏览器专项审查冻结后交T00，T00独占其余15文件安全清单/断言/当前事实/治理，按顺序集成不重叠写。OPS031已闭合但旧批准不授新权限；本轮metadata须先真实集成main且高风险PLAN另获准，核新鲜main/WIP/Writer后才建未来工作树。",
+        "新增3个顶层Playwright test/3组A恶意五容器、B合法与javascript/data/跨源链接、C空态/过滤/重复重绘。走commission合成登录及真实摘要API schema，route.fetch克隆后仅改顶层三数组；action.applicationId与application.id对应，不能因过滤漏掉攻击行，不能直调函数或避开筛选器。验证惰性文本、无注入节点/事件副作用/pageerror，正常计数/状态/排序、链接逐项对应和安全拒绝保持。",
+        "派生子树riskDrilldowns、jurisdictionScope、actionClosureTrend的遗留HTML sink不在本片，明确保留风险；不宣称整summary/原始业务字段全链安全。若要全链或第六渲染点则停止扩围另批。",
+        "风险清单预期仅本资产HTML51减至46，P1style3及其指纹/其他资产类型不变；全DOM HTML783至778、P0789至784、全inventory831至826、dom-inner-html781至776均为计划预期，须当时实际scanner确认并重算该项fingerprint及sourceRevision，不删除/置换别处换绿。",
+        "未来仅当新增3顶层实测列表确认后，同步受机器校验的当前文档/E2E断言：预计e2eFacts.root=63/resident=13/pwa=3/total=79/specFiles=25；本轮实际清单仍原60/13/3/76/24，不改机器权威、工具、CI/预算/依赖或旧历史段。对旧全局test/spec示例只据实际派生事实更新，不盲按陈旧数字加一。",
+        "获批后先基线与真实浏览器RED，最小DOM/createElement/textContent/replaceChildren变更后GREEN；保留真正失败，不声称所有新断言原先均失败。原dashboard静态摘要、安全inventory/断言、隔离分区、文档事实与三套完整E2E、源独审/冻结/18串行及最终独审均须真实执行，不能预填通过；需第18文件/API/授权/schema/共享端口/CSP enforcement变化停并另批。",
+        "不依赖或消费OBS01–08/GS03 S01–S09真实签署，不解除OPS040/SEC016开放高风险，不实施OPS059或改变Proposed ADR、数据库及生产六域NO-GO。专业由用户协调，任何未来业务/生产准入仍独立签署。"
+      ]
+    },
+    {
+      "id": "REQ-OPS-060",
+      "title": "部署期发布报告读取已验证制品证据",
+      "sourceType": "user-approved-runtime-release-gap",
+      "sourceRef": "USER-COMPLETE-PRELAUNCH-GAPS-20261201",
+      "acceptance": [
+        "部署报告核对受控 manifest 字节摘要、发布身份、制品摘要及当前运行物料，失败返回有界结构化阻断",
+        "仓库构建和严格生产预检保持源码验证，八条既有认证读取入口在无 Git 运行环境保留业务投影与固定生产阻断"
+      ]
     }
   ],
   "regulatoryControls": [
@@ -1230,6 +1257,22 @@
       "owner": "T00",
       "mitigation": "调度探针被误写成历史根因；把空marker吞掉、连接reset重试或放宽断言换绿；治理单写重叠；组合40a未集成被隐瞒。由确定性负测、准确受阻状态、源独审和新冻结全18门禁约束。 保留双失败、两次独立诊断和45环境跳过；未知机制不得盲改，专业用户协调、生产NO-GO。 前版review-fix-narrow真实93项91pass/2fail/零skip：原SLA connect EADDRINUSE49163、新origin立即rebind listen EACCES49195，原件SHA=d88de385140b65cb88baa5cc410fb68e35c29e7611fd62777323343fd6e89f5c保留。后续TCP快照只是稍后观察，不能倒推历史端口占用、耗尽或代理根因；未改LanternSvc/系统/无关进程，原SLA EADDRINUSE仍未确定原因。 新增回归已据单次受控证据去掉关闭后立即重绑端口的OS假定，改为同一listener保持open，仅退休idle连接；旧fetch第二POST复用已退休socket而ECONNRESET，新独立连接7请求7连接成功，固定1组/模式零重放，不认定历史根因。修订回归真实RED5项3pass/2fail（旧两业务及截断拒绝保持pass），恢复当前独立连接后两文件25pass/零skip；原18+2业务test body及TEST040保护不改。修订后联合93、源独审、冻结与新全18门禁必须另行实际执行，不能复用此前93、旧15或单独诊断。",
       "status": "open"
+    },
+    {
+      "id": "RISK-SEC-019",
+      "title": "局部DOM迁移遗漏过滤器或被误当全摘要可信与生产安全",
+      "level": "高",
+      "owner": "T02",
+      "mitigation": "候选边界五函数/三数组，真实完整页面五容器与Safe URL浏览器回归；遗留三个派生子树及其他46个该资产HTML occurrence仍开放。预期净减/指纹与当前E2E事实须实际核验，T02/T00顺序单写、Accepted追踪及人工高风险PLAN和专项批准先行，不改CSP/CI或借用专业签署。仅规划未实施，原SEC004整体风险和六域NO-GO保持。",
+      "status": "open"
+    },
+    {
+      "id": "RISK-OPS-060",
+      "title": "运行期构建证据错绑或被误判为上线许可",
+      "level": "高",
+      "owner": "T00",
+      "mitigation": "固定白名单投影、独立摘要注入、已验证构建物料和冻结范围校验、缺证失败关闭。正式环境端到端验收与部署制品装配独立保留。",
+      "status": "open"
     }
   ],
   "decisions": [
@@ -1302,7 +1345,39 @@
       "supersedes": []
     },
     {"id":"ADR-GS03-S2-001","status":"Proposed","path":"docs/adr/2026-10-04-gs03-shared-transaction-contract.md","effectiveScope":"Approved design only; no transaction implementation, runtime, registry, existing database or production authority","reviewDue":"2026-11-04","supersedes":[]},
-    {"id":"ADR-GS03-S3-EXPERIMENT-001","status":"Accepted","path":"docs/adr/2026-10-04-gs03-isolated-storage-transaction-validation.md","effectiveScope":"TEST027 synthetic disposable test-directory validation only, explicitly real migration runner/unregistered S1 candidate/real v15 audit hook; no formal protocol, HTTP, runtime, registry, existing DB, production, push or merge","reviewDue":"2026-11-04","supersedes":[]}
+    {"id":"ADR-GS03-S3-EXPERIMENT-001","status":"Accepted","path":"docs/adr/2026-10-04-gs03-isolated-storage-transaction-validation.md","effectiveScope":"TEST027 synthetic disposable test-directory validation only, explicitly real migration runner/unregistered S1 candidate/real v15 audit hook; no formal protocol, HTTP, runtime, registry, existing DB, production, push or merge","reviewDue":"2026-11-04","supersedes":[]},
+    {
+      "id": "ADR-BROWSER-CSP-20260822",
+      "status": "Accepted",
+      "path": "docs/adr/2026-08-22-browser-security-headers-and-csp-migration.md",
+      "reviewDue": "2027-02-22",
+      "effectiveScope": "既有Accepted逐页DOM风险减少；兼容CSP/strict Report-Only及真实托管NO-GO保持；本轮只补机器追踪，SEC019仍待批准，复核日仅T00提醒不是重新批准/有效期延长或专业签署",
+      "supersedes": []
+    },
+    {
+      "id": "ADR-BROWSER-SAFE-URL-20260823",
+      "status": "Accepted",
+      "path": "docs/adr/2026-08-23-browser-safe-url-policy.md",
+      "reviewDue": "2027-02-23",
+      "effectiveScope": "既有Accepted唯一Safe URL port逐项绑定，不改allowlist或导航政策；本轮只补机器追踪，SEC019仍待批准，复核日仅T00提醒不是重新批准/有效期延长或专业签署",
+      "supersedes": []
+    },
+    {
+      "id": "ADR-PLAYWRIGHT-ISOLATION-20260823",
+      "status": "Accepted",
+      "path": "docs/adr/2026-08-23-playwright-e2e-isolation-and-browser-policy.md",
+      "reviewDue": "2027-02-23",
+      "effectiveScope": "既有Accepted Chromium、在线阻断SW、独占临时服务与PWA隔离回归，不改CI/预算；本轮只补机器追踪，SEC019仍待批准，复核日仅T00提醒不是重新批准/有效期延长或专业签署",
+      "supersedes": []
+    },
+    {
+      "id": "ADR-PRODUCTION-RELEASE-SCOPE-20260826",
+      "path": "docs/adr/2026-08-26-production-release-scope-freeze.md",
+      "status": "Accepted",
+      "reviewDue": "2027-02-26",
+      "effectiveScope": "既有首发范围冻结决定。源码推导校验属于 CI 和构建期。运行期展示绑定当前制品的构建证据，生产准入独立。",
+      "supersedes": []
+    }
   ],
   "tests": [
     {
@@ -1688,6 +1763,12 @@
       "kind": "test-only-referral-retired-idle-connection-isolation-and-fail-closed-response",
       "path": "test/referral-release-data-scope.test.js",
       "command": "node --test --test-reporter=tap --test-concurrency=1 test/referral-release-data-scope.test.js"
+    },
+    {
+      "id": "TEST-OPS-060-RUNTIME-DEPLOYMENT-EVIDENCE",
+      "kind": "runtime-deployment-evidence-readonly",
+      "path": "test/runtime-deployment-evidence.test.js",
+      "command": "node --test --test-concurrency=1 test/runtime-deployment-evidence.test.js"
     }
   ],
   "evidence": [
@@ -2381,6 +2462,30 @@
         "TEST-STABILITY-REFERRAL-TRANSPORT"
       ],
       "productionEvidence": false
+    },
+    {
+      "id": "EVD-TEST041-SERIAL-RECHECK",
+      "type": "reviewed-exact-frozen-one-chain-eighteen-serial-gates",
+      "scope": "仅冻结ce/tree dd5bb新组合的真实18/18复验与最终独审；full4106pass/45skip，unit3720pass/45skip、integration386pass、smoke6pass；568文件/15批、同环境、零重试。旧15、单文件诊断与失败不计本轮通过；149绑定与旧171/120/20/19/28历史链完整，最终SHA256=8837319fe46db0028224a25e0db094c36141a6880d9b906f99214118b6fd1783；不替本次两文件验证或专业/生产验收。",
+      "ref": "C:/Users/drxuj/Projects/卫生健康信息平台/.codex-platform-evidence/test-stability-serial-recheck-20261029/recheck-final.json",
+      "testIds": [
+        "TEST-DOC-DATA-MODEL-E2E-COUNT-PROTECTION",
+        "TEST-STABILITY-PHASE-PUBLICATION",
+        "TEST-STABILITY-REFERRAL-TRANSPORT"
+      ],
+      "productionEvidence": false
+    },
+    {
+      "id": "EVD-PR379-INTEGRATION",
+      "type": "reviewed-frozen-local-gates-pr-main-ci-protected-squash-and-static-pages",
+      "scope": "冻结ce61622a9ccfc4144f74e82e42dece775f9cb3f4经PR379保护squash集成main8537a15c259f42b34f60541fa8dec5b2495b4002，同tree dd5bbeb646eb5eec75353266e321336a96ebd742、唯一parent CAF。新组合本地18项从头串行复验全部成功、零重试，full4151=4106pass+45环境skip；unit3720pass/45skip、integration386pass/0skip、smoke6pass。PR40987732797/main40989842447均attempt1九项success，两轮各自真实PG合同1+primary-live44零skip，Chromium60/13/3共76pass；Pages40989842425精确main/attempt1成功，仅静态预览。源/合并前/最终证据均独审，保护未降、无CIrerun。发布最终SHA256=4744daa53faacd714a890592d0d5f04befb7141e9c88f6289dd144700f3cd175，78本轮/149复验/12准备及旧失败中断链保留。 仅按新组合与真实集成证据关闭TEST040原数字保护和TEST041五条测试侧补救交付；不将40a旧15门禁及两次full失败、ce旧full/API EADDRINUSE失败、91/2窄失败或诊断中断倒填为通过。历史根因未定，原risk保持open。45skip不是通过，独立PG/浏览器仅CI环境证据，不作专业或现场验收，轮次和重叠套件不累加。",
+      "ref": "C:/Users/drxuj/Projects/卫生健康信息平台/.codex-platform-evidence/test040-test041-publication-20261030/delivery-publication-final.json",
+      "testIds": [
+        "TEST-DOC-DATA-MODEL-E2E-COUNT-PROTECTION",
+        "TEST-STABILITY-PHASE-PUBLICATION",
+        "TEST-STABILITY-REFERRAL-TRANSPORT"
+      ],
+      "productionEvidence": false
     }
   ],
   "maps": [
@@ -2437,7 +2542,8 @@
         "TEST-038",
         "TEST-039",
         "TEST-040",
-        "TEST-041"
+        "TEST-041",
+        "SEC-019"
       ],
       "evidenceIds": [
         "EVD-GOV-001",
@@ -2505,7 +2611,8 @@
         "GOV-002",
         "OPS-015",
         "OPS-017",
-        "OPS-018"
+        "OPS-018",
+        "OPS-060"
       ],
       "evidenceIds": [
         "EVD-GOV-001",
@@ -2528,7 +2635,8 @@
         "OPS-018",
         "SEC-011",
         "OPS-037",
-        "OPS-038"
+        "OPS-038",
+        "SEC-019"
       ],
       "evidenceIds": [
         "EVD-GOV-001",
@@ -5958,13 +6066,13 @@
       "title": "数据模型文档E2E三类数量定向拒绝测试保护",
       "ownerProcess": "T00",
       "integrationOwner": "T00",
-      "taskStatus": "已阻塞",
-      "capabilityStatus": "已实现",
+      "taskStatus": "已关闭",
+      "capabilityStatus": "已集成",
       "riskLevel": "中",
       "approval": {
         "state": "approved",
         "mode": "T00-plan-approval",
-        "ref": "PENDING-TEST040-THREE-FILE-IMPLEMENTATION; USER-TEST040-THREE-FILE-IMPLEMENTATION-2026-10-28",
+        "ref": "PENDING-TEST040-THREE-FILE-IMPLEMENTATION; USER-TEST040-THREE-FILE-IMPLEMENTATION-2026-10-28; USER-CE61622A-PR379-PUBLICATION; USER-TEST040-TEST041-CLOSEOUT-NEXT-INDEPENDENT-PLAN-2026-10-30",
         "approvedScope": "用户2026-10-28已按USER-TEST040-THREE-FILE-IMPLEMENTATION-2026-10-28批准TEST040准确三文件本地实施与测试，取代候选阶段待批准文字的当前实施权限，旧候选条款保留过程历史；仅1新增顶层/1组3独立数字漂移，T00协调者单写，旧35完整字节及CRLF保留，工具与DATA_MODEL.md只读，独审后冻结18串行门禁。本轮新冻结推送合并、OPS059正式实施与生产另批，专业签署由用户协调。"
       },
       "requirementIds": [
@@ -5994,20 +6102,26 @@
         "获批后先实际原样基线35，再新增后专项36和联合窄测，数量只为计划而非已执行。未有真实结果时testIds/evidenceIds空；仅实测日志摘要齐备后登记、源独审、准确冻结、18串行门禁及最终证据独审。定位不唯一、漏检/异常、第四文件或专业/架构决定时保留复现停止扩围另批。",
         "先关闭TEST039限定交付并完成新metadata自身门禁；未来实施还须确认届时最新fetched main已经实际集成本次metadata，不以本地门禁代替主线集成，再经process:plan/create建独立T00树，T00协调者为三源唯一写者，辅助仅给外置草稿、独审只读。新冻结推送合并、OPS059正式实施及生产另批；专业签署由用户协调。",
         "用户2026-10-28已按USER-TEST040-THREE-FILE-IMPLEMENTATION-2026-10-28批准TEST040准确三文件本地实施与测试，取代候选阶段待批准文字的当前实施权限，旧候选条款保留过程历史；仅1新增顶层/1组3独立数字漂移，T00协调者单写，旧35完整字节及CRLF保留，工具与DATA_MODEL.md只读，独审后冻结18串行门禁。本轮新冻结推送合并、OPS059正式实施与生产另批，专业签署由用户协调。",
-        "原冻结40a限定源实现已完成，旧35完整前缀与新增1顶层/3场景保留，但完整18门禁未完成：原15成功，full首次batch5 GS03空phase失败，唯一受控full重试batch12 referral确认POST ECONNRESET失败，17/18未执行；两文件独立18/2通过不计门禁，根因未确定。受阻证据独审封存SHA256=e2854e2815d37f0958c10c24ba666e7e673f4b9e6cc25353d056720e53b68371。仅新树将TEST040置已阻塞/已实现交出共享治理写范围，由新获批TEST041补救；不假关闭、不发布旧失败分支、不改变专业/生产准入。"
+        "原冻结40a限定源实现已完成，旧35完整前缀与新增1顶层/3场景保留，但完整18门禁未完成：原15成功，full首次batch5 GS03空phase失败，唯一受控full重试batch12 referral确认POST ECONNRESET失败，17/18未执行；两文件独立18/2通过不计门禁，根因未确定。受阻证据独审封存SHA256=e2854e2815d37f0958c10c24ba666e7e673f4b9e6cc25353d056720e53b68371。仅新树将TEST040置已阻塞/已实现交出共享治理写范围，由新获批TEST041补救；不假关闭、不发布旧失败分支、不改变专业/生产准入。",
+        "用户2026-10-30已批准仅ROADMAP.md与config/lifecycle-governance.json收口及下一独立候选规划。原待实测/待独审/待门禁/不假关闭等句均保留为其各开发阶段历史；当前本任务限定交付见EVD-PR379-INTEGRATION，已关闭/已集成不关闭历史风险或专业缺口。本轮两文件提交自身须源独审、冻结和18项串行门禁，不借用旧绿；本轮新推送合并、新片实施、业务运行时、OPS059正式实施与生产仍另批，专业由用户协调。"
       ],
       "testIds": [
         "TEST-DOC-DATA-MODEL-E2E-COUNT-PROTECTION"
       ],
       "evidenceIds": [
         "EVD-TEST040-NARROW",
-        "EVD-TEST040-FULL-GATE-BLOCKED"
+        "EVD-TEST040-FULL-GATE-BLOCKED",
+        "EVD-TEST041-SERIAL-RECHECK",
+        "EVD-PR379-INTEGRATION"
       ],
       "rollback": "候选登记仅撤TEST040元数据；未来仅撤一个新增顶层及对应治理/路线图增量，保留旧35、TEST039最小guard与全部历史证据；无数据/schema/业务运行回退",
       "unresolved": [
         "仅DATA_MODEL两个E2E段落resident/PWA/total三个数字的定向保护；旧root已覆盖，不等于工具全功能、全地图、MC/DC、真实浏览器/数据库或现场验收。",
         "原样35基线、专项36与联合68均已实际通过且零跳过，三条TEST040_RESULT均为reportfalse及唯一目标[false]，旧35字节与CRLF不改、同span逆恢复完整state深等见EVD-TEST040-NARROW。源独审、精确冻结、18项串行门禁及最终独审仍须实际执行；不预填新提交远端CI或集成。原专业DAG/NO-GO保持，推送合并/OPS059正式实施/生产另批，专业用户协调。",
-        "原冻结40a限定源实现已完成，旧35完整前缀与新增1顶层/3场景保留，但完整18门禁未完成：原15成功，full首次batch5 GS03空phase失败，唯一受控full重试batch12 referral确认POST ECONNRESET失败，17/18未执行；两文件独立18/2通过不计门禁，根因未确定。受阻证据独审封存SHA256=e2854e2815d37f0958c10c24ba666e7e673f4b9e6cc25353d056720e53b68371。仅新树将TEST040置已阻塞/已实现交出共享治理写范围，由新获批TEST041补救；不假关闭、不发布旧失败分支、不改变专业/生产准入。"
+        "原冻结40a限定源实现已完成，旧35完整前缀与新增1顶层/3场景保留，但完整18门禁未完成：原15成功，full首次batch5 GS03空phase失败，唯一受控full重试batch12 referral确认POST ECONNRESET失败，17/18未执行；两文件独立18/2通过不计门禁，根因未确定。受阻证据独审封存SHA256=e2854e2815d37f0958c10c24ba666e7e673f4b9e6cc25353d056720e53b68371。仅新树将TEST040置已阻塞/已实现交出共享治理写范围，由新获批TEST041补救；不假关闭、不发布旧失败分支、不改变专业/生产准入。",
+        "冻结ce61622a9ccfc4144f74e82e42dece775f9cb3f4经PR379保护squash集成main8537a15c259f42b34f60541fa8dec5b2495b4002，同tree dd5bbeb646eb5eec75353266e321336a96ebd742、唯一parent CAF。新组合本地18项从头串行复验全部成功、零重试，full4151=4106pass+45环境skip；unit3720pass/45skip、integration386pass/0skip、smoke6pass。PR40987732797/main40989842447均attempt1九项success，两轮各自真实PG合同1+primary-live44零skip，Chromium60/13/3共76pass；Pages40989842425精确main/attempt1成功，仅静态预览。源/合并前/最终证据均独审，保护未降、无CIrerun。发布最终SHA256=4744daa53faacd714a890592d0d5f04befb7141e9c88f6289dd144700f3cd175，78本轮/149复验/12准备及旧失败中断链保留。",
+        "仅按新组合与真实集成证据关闭TEST040原数字保护和TEST041五条测试侧补救交付；不将40a旧15门禁及两次full失败、ce旧full/API EADDRINUSE失败、91/2窄失败或诊断中断倒填为通过。历史根因未定，原risk保持open。45skip不是通过，独立PG/浏览器仅CI环境证据，不作专业或现场验收，轮次和重叠套件不累加。",
+        "用户2026-10-30已批准仅ROADMAP.md与config/lifecycle-governance.json收口及下一独立候选规划。原待实测/待独审/待门禁/不假关闭等句均保留为其各开发阶段历史；当前本任务限定交付见EVD-PR379-INTEGRATION，已关闭/已集成不关闭历史风险或专业缺口。本轮两文件提交自身须源独审、冻结和18项串行门禁，不借用旧绿；本轮新推送合并、新片实施、业务运行时、OPS059正式实施与生产仍另批，专业由用户协调。"
       ],
       "observability": {
         "applicable": false,
@@ -6021,20 +6135,22 @@
         "test/documentation-fact-drift.test.js",
         "config/lifecycle-governance.json",
         "ROADMAP.md"
-      ]
+      ],
+      "pullRequestRef": "https://github.com/xujiann/chronic-care-platform/pull/379",
+      "ciRef": "https://github.com/xujiann/chronic-care-platform/actions/runs/40989842447"
     },
     {
       "id": "TEST-041",
       "title": "GS03阶段发布与转诊HTTP测试稳定性有界补救",
       "ownerProcess": "T00",
       "integrationOwner": "T00",
-      "taskStatus": "验证中",
-      "capabilityStatus": "已实现",
+      "taskStatus": "已关闭",
+      "capabilityStatus": "已集成",
       "riskLevel": "中",
       "approval": {
         "state": "approved",
         "mode": "T00-plan-approval",
-        "ref": "USER-TEST041-FOUR-FILE-STABILITY-IMPLEMENTATION-2026-10-28",
+        "ref": "USER-TEST041-FOUR-FILE-STABILITY-IMPLEMENTATION-2026-10-28; USER-CE61622A-PR379-PUBLICATION; USER-TEST040-TEST041-CLOSEOUT-NEXT-INDEPENDENT-PLAN-2026-10-30",
         "approvedScope": "用户已批准准确四文件测试稳定性切片，先机制再有证据限域修复；T00协调者单写。TEST-040冻结40a及其双失败和诊断证据是本补救的输入；TEST040不必先关闭，TEST041也不得宣称其原门禁已通过。新树如实将TEST040任务置已阻塞/能力保持已实现，保留原scope/test/evidence/历史；TEST041前置为已关闭TEST039与TEST027，不改校验器也不制造依赖完成。 新slice相对40a仅四文件；组合相对fresh main CAF共有五文件，含不再修改的TEST040文档保护。旧40a树及封存保持不动，不擅自发布失败分支。 不改工具/业务运行时/CI/child helpers；专业用户协调，推合/OPS059/生产另批。"
       },
       "requirementIds": [
@@ -6067,7 +6183,8 @@
         "新增测试须走原真实unit/integration/full发现入口，不改工具、运行器、业务运行时、CI、依赖、schema、API或child helpers。TEST040原36顶层及旧35字节前缀完整保留；仅治理真实结果取得后登记对应testId/evidence并转验证中/已实现，RISK保持open。",
         "源独审后冻结准确commit/tree及执行器，全部18项门禁从新组合重新串行执行，不复用原15项或两次单文件诊断作为新门禁通过；失败立即停并保存原件，有新机制证据才按获批四文件修正/重审/重冻/重新验证，不运行直到绿的自动循环。",
         "最终独审同时复核边界、源/助手/日志摘要、真实计数、环境跳过与历史失败；不能因一次组合绿色声称原失败根因已确定或测试完全稳定。专业签署由用户协调；push/merge/OPS059/production仍另批。",
-        "新增回归按实测从强制origin重新bind改为同一listener退休idle连接，不再依赖OS立即端口重用；保留6GET零写/POST恰一次写与私有回执断言，完整7请求7连接，失败不重放。已保留前版93中91/2失败；原SLA EADDRINUSE尚未确定根因，不误销项。"
+        "新增回归按实测从强制origin重新bind改为同一listener退休idle连接，不再依赖OS立即端口重用；保留6GET零写/POST恰一次写与私有回执断言，完整7请求7连接，失败不重放。已保留前版93中91/2失败；原SLA EADDRINUSE尚未确定根因，不误销项。",
+        "用户2026-10-30已批准仅ROADMAP.md与config/lifecycle-governance.json收口及下一独立候选规划。原待实测/待独审/待门禁/不假关闭等句均保留为其各开发阶段历史；当前本任务限定交付见EVD-PR379-INTEGRATION，已关闭/已集成不关闭历史风险或专业缺口。本轮两文件提交自身须源独审、冻结和18项串行门禁，不借用旧绿；本轮新推送合并、新片实施、业务运行时、OPS059正式实施与生产仍另批，专业由用户协调。"
       ],
       "testIds": [
         "TEST-STABILITY-PHASE-PUBLICATION",
@@ -6075,7 +6192,9 @@
       ],
       "evidenceIds": [
         "EVD-TEST041-MECHANISM-RED-GREEN",
-        "EVD-TEST041-IDLE-RETIREMENT-REGRESSION"
+        "EVD-TEST041-IDLE-RETIREMENT-REGRESSION",
+        "EVD-TEST041-SERIAL-RECHECK",
+        "EVD-PR379-INTEGRATION"
       ],
       "rollback": "只撤新四文件增量，保留40a原三文件实现与全部失败/诊断/审查原件；不修改数据库、schema或生产配置。",
       "unresolved": [
@@ -6083,7 +6202,10 @@
         "原样基线20pass；新增RED25项21pass/4fail，旧20均通过，截断响应原已拒绝不制造RED；有证据最小修复后GREEN25/联合93pass均零跳过。源独审、准确冻结、新组合全部18门禁及最终独审仍须实际执行，不预填通过或CI/集成。",
         "原TEST040验证阻断不假关闭；新四文件相对40a、组合五文件相对main；旧证据与专业NO-GO不动。",
         "前版review-fix-narrow真实93项91pass/2fail/零skip：原SLA connect EADDRINUSE49163、新origin立即rebind listen EACCES49195，原件SHA=d88de385140b65cb88baa5cc410fb68e35c29e7611fd62777323343fd6e89f5c保留。后续TCP快照只是稍后观察，不能倒推历史端口占用、耗尽或代理根因；未改LanternSvc/系统/无关进程，原SLA EADDRINUSE仍未确定原因。",
-        "新增回归已据单次受控证据去掉关闭后立即重绑端口的OS假定，改为同一listener保持open，仅退休idle连接；旧fetch第二POST复用已退休socket而ECONNRESET，新独立连接7请求7连接成功，固定1组/模式零重放，不认定历史根因。修订回归真实RED5项3pass/2fail（旧两业务及截断拒绝保持pass），恢复当前独立连接后两文件25pass/零skip；原18+2业务test body及TEST040保护不改。修订后联合93、源独审、冻结与新全18门禁必须另行实际执行，不能复用此前93、旧15或单独诊断。"
+        "新增回归已据单次受控证据去掉关闭后立即重绑端口的OS假定，改为同一listener保持open，仅退休idle连接；旧fetch第二POST复用已退休socket而ECONNRESET，新独立连接7请求7连接成功，固定1组/模式零重放，不认定历史根因。修订回归真实RED5项3pass/2fail（旧两业务及截断拒绝保持pass），恢复当前独立连接后两文件25pass/零skip；原18+2业务test body及TEST040保护不改。修订后联合93、源独审、冻结与新全18门禁必须另行实际执行，不能复用此前93、旧15或单独诊断。",
+        "冻结ce61622a9ccfc4144f74e82e42dece775f9cb3f4经PR379保护squash集成main8537a15c259f42b34f60541fa8dec5b2495b4002，同tree dd5bbeb646eb5eec75353266e321336a96ebd742、唯一parent CAF。新组合本地18项从头串行复验全部成功、零重试，full4151=4106pass+45环境skip；unit3720pass/45skip、integration386pass/0skip、smoke6pass。PR40987732797/main40989842447均attempt1九项success，两轮各自真实PG合同1+primary-live44零skip，Chromium60/13/3共76pass；Pages40989842425精确main/attempt1成功，仅静态预览。源/合并前/最终证据均独审，保护未降、无CIrerun。发布最终SHA256=4744daa53faacd714a890592d0d5f04befb7141e9c88f6289dd144700f3cd175，78本轮/149复验/12准备及旧失败中断链保留。",
+        "仅按新组合与真实集成证据关闭TEST040原数字保护和TEST041五条测试侧补救交付；不将40a旧15门禁及两次full失败、ce旧full/API EADDRINUSE失败、91/2窄失败或诊断中断倒填为通过。历史根因未定，原risk保持open。45skip不是通过，独立PG/浏览器仅CI环境证据，不作专业或现场验收，轮次和重叠套件不累加。",
+        "用户2026-10-30已批准仅ROADMAP.md与config/lifecycle-governance.json收口及下一独立候选规划。原待实测/待独审/待门禁/不假关闭等句均保留为其各开发阶段历史；当前本任务限定交付见EVD-PR379-INTEGRATION，已关闭/已集成不关闭历史风险或专业缺口。本轮两文件提交自身须源独审、冻结和18项串行门禁，不借用旧绿；本轮新推送合并、新片实施、业务运行时、OPS059正式实施与生产仍另批，专业由用户协调。"
       ],
       "observability": {
         "applicable": false,
@@ -6098,7 +6220,174 @@
         "test/referral-release-data-scope.test.js",
         "config/lifecycle-governance.json",
         "ROADMAP.md"
-      ]
+      ],
+      "pullRequestRef": "https://github.com/xujiann/chronic-care-platform/pull/379",
+      "ciRef": "https://github.com/xujiann/chronic-care-platform/actions/runs/40989842447"
+    },
+    {
+      "id": "SEC-019",
+      "title": "治理驾驶舱顶层摘要五处可信渲染",
+      "ownerProcess": "T02",
+      "integrationOwner": "T00",
+      "taskStatus": "待批准",
+      "capabilityStatus": "未建设",
+      "riskLevel": "高",
+      "approval": {
+        "state": "pending",
+        "mode": "accepted-adr-human-review-special-validation",
+        "ref": "PENDING-SEC019-SEVENTEEN-FILE-HIGH-RISK-IMPLEMENTATION",
+        "approvedScope": "无实施批准；本轮授权仅两文件收口及此候选梳理，未来17文件及前端运行源码须另行明确批准"
+      },
+      "requirementIds": [
+        "REQ-SEC-019"
+      ],
+      "regulatoryControlIds": [
+        "REG-GOV-001"
+      ],
+      "riskIds": [
+        "RISK-SEC-019"
+      ],
+      "decisionIds": [
+        "ADR-BROWSER-CSP-20260822",
+        "ADR-BROWSER-SAFE-URL-20260823",
+        "ADR-PLAYWRIGHT-ISOLATION-20260823"
+      ],
+      "dependencies": [
+        "OPS-031",
+        "TEST-040",
+        "TEST-041"
+      ],
+      "affectedModules": [
+        "health-dashboard-trusted-rendering",
+        "browser-security-policy",
+        "playwright-regression",
+        "documentation-facts",
+        "lifecycle-governance"
+      ],
+      "dataSensitivity": "未来仅本地合成commission登录及克隆摘要接口元数据作浏览器测试；不引入真实患者/凭据/provider报文，不新增持久数据或专业资料事实源",
+      "acceptanceCriteria": [
+        "当前只登记高风险待审批PLAN；不实施任何未来17文件变更，不创建T02域树，不登记实测测试/证据，现有Accepted ADR机器追踪不构成新片批准。",
+        "边界为health-dashboard.js的renderApplications/renderTemplates/renderRisks/renderActions/renderFilterOptions，顶层summary.applications/risks/openActions共五HTML sink；过滤器先于四面渲染，应用id/name必须一起安全处理，保留ready标志的既有同summary重绘语义。静态字符串插值只说明数据到HTML边界，不等于已实测脚本执行或XSS。",
+        "未来准确17文件按writeScopes执行；T02单写页面与新增spec两文件，源及浏览器专项审查冻结后交T00，T00独占其余15文件安全清单/断言/当前事实/治理，按顺序集成不重叠写。OPS031已闭合但旧批准不授新权限；本轮metadata须先真实集成main且高风险PLAN另获准，核新鲜main/WIP/Writer后才建未来工作树。",
+        "新增3个顶层Playwright test/3组A恶意五容器、B合法与javascript/data/跨源链接、C空态/过滤/重复重绘。走commission合成登录及真实摘要API schema，route.fetch克隆后仅改顶层三数组；action.applicationId与application.id对应，不能因过滤漏掉攻击行，不能直调函数或避开筛选器。验证惰性文本、无注入节点/事件副作用/pageerror，正常计数/状态/排序、链接逐项对应和安全拒绝保持。",
+        "派生子树riskDrilldowns、jurisdictionScope、actionClosureTrend的遗留HTML sink不在本片，明确保留风险；不宣称整summary/原始业务字段全链安全。若要全链或第六渲染点则停止扩围另批。",
+        "风险清单预期仅本资产HTML51减至46，P1style3及其指纹/其他资产类型不变；全DOM HTML783至778、P0789至784、全inventory831至826、dom-inner-html781至776均为计划预期，须当时实际scanner确认并重算该项fingerprint及sourceRevision，不删除/置换别处换绿。",
+        "未来仅当新增3顶层实测列表确认后，同步受机器校验的当前文档/E2E断言：预计e2eFacts.root=63/resident=13/pwa=3/total=79/specFiles=25；本轮实际清单仍原60/13/3/76/24，不改机器权威、工具、CI/预算/依赖或旧历史段。对旧全局test/spec示例只据实际派生事实更新，不盲按陈旧数字加一。",
+        "获批后先基线与真实浏览器RED，最小DOM/createElement/textContent/replaceChildren变更后GREEN；保留真正失败，不声称所有新断言原先均失败。原dashboard静态摘要、安全inventory/断言、隔离分区、文档事实与三套完整E2E、源独审/冻结/18串行及最终独审均须真实执行，不能预填通过；需第18文件/API/授权/schema/共享端口/CSP enforcement变化停并另批。",
+        "不依赖或消费OBS01–08/GS03 S01–S09真实签署，不解除OPS040/SEC016开放高风险，不实施OPS059或改变Proposed ADR、数据库及生产六域NO-GO。专业由用户协调，任何未来业务/生产准入仍独立签署。"
+      ],
+      "testIds": [],
+      "evidenceIds": [],
+      "rollback": "Before integration, reverse only this candidate's complete seventeen-file delta; after future publication prepare a reviewed revert PR under applicable authorization. Restore DOM code, matching previous verified risk fingerprint/counts and associated current E2E facts together, retain tests/evidence history and fail-closed policy; no database/schema rollback",
+      "unresolved": [
+        "高风险17文件实施尚未批准；本轮两文件metadata须先真实集成、核新鲜main/WIP与T02至T00单写交接后才能建域树。",
+        "全部新场景、风险净减、指纹和E2E目标数量仅计划，未实测；候选不得因既有Accepted ADR而自升批准。",
+        "当前三个派生子树及其他HTML/style sink保持遗留，五处修复即使未来通过也不证明整页、CSP强制、真实托管或专业验收。",
+        "专业由用户协调；业务运行时/OPS059正式实施、推送合并与生产另批。"
+      ],
+      "worktree": ".codex-platform-worktrees/process-v2/t02-dashboard-summary-trusted-rendering-20261030",
+      "branch": "process/t02-dashboard-summary-trusted-rendering-20261030",
+      "planRef": "ROADMAP.md#sec019-pending-plan-20261030",
+      "writeScopes": [
+        "health-dashboard.js",
+        "test/e2e/health-dashboard-summary-trusted-rendering.spec.js",
+        "browser-security-policy.json",
+        "test/browser-security-policy.test.js",
+        "test/playwright-e2e-isolation.test.js",
+        "ROADMAP.md",
+        "config/lifecycle-governance.json",
+        "ENGINEERING_GOVERNANCE.md",
+        "CURRENT_ARCHITECTURE.md",
+        "MODULE_MAP.md",
+        "DATA_MODEL.md",
+        "API_MAP.md",
+        "DEPENDENCY_MAP.md",
+        "TECH_DEBT.md",
+        "ARCHITECTURE.md",
+        "docs/adr/README.md",
+        "docs/adr/2026-08-23-playwright-e2e-isolation-and-browser-policy.md"
+      ],
+      "observability": {
+        "applicable": false,
+        "reason": "当前仅规划；未来局部浏览器DOM替换不新增API、命令、存储或独立生产运行能力，专业/现场观测和生产准入不由此关闭"
+      },
+      "runtimeCapability": false
+    },
+    {
+      "id": "OPS-060",
+      "title": "无 Git 发布报告与部署制品证据装配",
+      "ownerProcess": "T00",
+      "integrationOwner": "T00",
+      "taskStatus": "验证中",
+      "capabilityStatus": "已实现",
+      "riskLevel": "高",
+      "approval": {
+        "state": "approved",
+        "mode": "accepted-adr-human-review-special-validation",
+        "ref": "USER-COMPLETE-PRELAUNCH-GAPS-20261201",
+        "approvedScope": "按既有 Accepted 首发范围冻结，限域实施八个只读报告入口的部署证据装配及本地验证。"
+      },
+      "requirementIds": [
+        "REQ-OPS-060"
+      ],
+      "regulatoryControlIds": [
+        "REG-GOV-001"
+      ],
+      "riskIds": [
+        "RISK-OPS-060"
+      ],
+      "decisionIds": [
+        "ADR-PRODUCTION-RELEASE-SCOPE-20260826"
+      ],
+      "dependencies": [],
+      "affectedModules": [
+        "release-report",
+        "production-deployment-package",
+        "production-cutover-action-register",
+        "http-governance-report"
+      ],
+      "dataSensitivity": "受控部署清单与摘要只读校验，HTTP 仅返回状态、原因代码和已核验的发布身份，不透传清单或本机路径。",
+      "acceptanceCriteria": [
+        "源码构建和严格预检保留原门禁。部署读取使用绑定发布编号和制品摘要的清单与独立字节 pin。",
+        "验证有效、缺失、错绑、篡改与无 Git HTTP 路径。失败原因稳定且生产准入保持 NO-GO。"
+      ],
+      "testIds": [
+        "TEST-OPS-060-RUNTIME-DEPLOYMENT-EVIDENCE"
+      ],
+      "evidenceIds": [],
+      "rollback": "仅撤 OPS-060 的源、测试和治理增量及运行期展示配置，保留原构建产物、发布证据与专业结论。",
+      "unresolved": [
+        "现场部署方须注入独立构建清单摘要；真实安装闭包与六域验收仍需验证。",
+        "受保护主线集成待独审和门禁。"
+      ],
+      "worktree": ".codex-platform-worktrees/process-v2/t00-runtime-release-evidence-20261201",
+      "branch": "process/t00-runtime-release-evidence-20261201",
+      "planRef": "ROADMAP.md#ops-060-无-git-发布报告证据装配",
+      "writeScopes": [
+        "src/http/runtime-deployment-evidence.js",
+        "test/runtime-deployment-evidence.test.js",
+        "config/production-cutover-actions.json",
+        "test/production-cutover-action-register.test.js",
+        "test/production-preflight.test.js",
+        "scripts/release-report.js",
+        "scripts/production-deployment-package.js",
+        "src/http/routes/runtime.js",
+        "src/http/routes/platform-governance/digital-hospital-readiness.js",
+        "docs/production-deployment-automation.md",
+        "deploy/platform-production-adapters.env.template",
+        "ROADMAP.md",
+        "config/lifecycle-governance.json",
+        "CURRENT_ARCHITECTURE.md",
+        "API_MAP.md",
+        "DEPENDENCY_MAP.md",
+        "MODULE_MAP.md"
+      ],
+      "observability": {
+        "applicable": true,
+        "runbook": "docs/production-deployment-automation.md",
+        "healthCheck": "既有 commission 报告入口返回 productionDeploymentPackage.verification.code，缺证阻断"
+      },
+      "runtimeCapability": true
     }
   ],
   "gateTiers": [

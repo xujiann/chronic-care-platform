@@ -72,6 +72,12 @@ anchor digest pin。仓库不提供这些真实值；缺任一值时工作流失
 
 `.env`、私钥、证书私钥容器和 `secrets.*` 不得进入制品。TLS 证书、公钥链和非敏感信任锚可以由基础设施层挂载，但私钥必须留在受控密钥系统。
 
+## 运行期发布报告
+
+部署方将构建期通过校验的 `production-deployment-package.json` 挂载为服务账号只读文件，并从受控发布配置独立注入它的 SHA-256。默认文件为应用目录下的 `release/production-deployment-package.json`，可用绝对路径 `PRODUCTION_DEPLOYMENT_PACKAGE_FILE` 指定受控挂载。使用 `DEPLOYMENT_PACKAGE_MANIFEST_SHA256=sha256:<64-hex-digest>` 固定整个 JSON 文件的原始字节，继续使用 `DEPLOYMENT_RELEASE_ID` 和 `DEPLOYMENT_ARTIFACT_DIGEST` 绑定发布与制品。
+
+部署环境的委办读取入口核对配置、构建记录、冻结范围和当前文件摘要。检查结果见 `productionDeploymentPackage.verification.code` 和 `deploymentPackage:readiness`；缺失、错绑或校验失败时，该检查阻断并保留报告其余部分。以同一版本的清单与受控配置恢复一致部署，再复查发布报告和严格预检。运行期不执行源码权威重建。
+
 ## 正式生产边界
 
 部署包校验通过不等于生产环境已经正式验收。上线前仍须完成不可变制品仓库或只读发布目录、真实密钥提供方、域名与 TLS、服务账号和目录权限、数据库备份、回滚演练、生产 smoke 及多方签字。

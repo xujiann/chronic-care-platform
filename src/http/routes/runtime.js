@@ -224,7 +224,7 @@ function createRouteSegments(runtime) {
           runtime: buildRuntimeMetrics(data),
           readiness: buildSystemReadinessReport(data)
         });
-        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo" });
+        const releaseReport = buildReleaseReport({ data, env: process.env, profile: "demo", reportMode: "runtime" });
         const cutoverChecklist = releaseReport.productionCutover || [];
         const blockedGates = (healthDashboard.productionReadinessGate?.items || []).filter((item) => item.status === "blocked");
         appendSecurityEvent({
@@ -239,6 +239,7 @@ function createRouteSegments(runtime) {
           ok: healthDashboard.ok,
           generatedAt: healthDashboard.generatedAt,
           productionReady: healthDashboard.totals?.productionReady === true,
+          deploymentEvidence: releaseReport.deploymentEvidence,
           boundary: healthDashboard.productionReadinessGate?.boundary || "",
           summary: healthDashboard.productionReadinessGate?.summary || {},
           gates: healthDashboard.productionReadinessGate?.items || [],

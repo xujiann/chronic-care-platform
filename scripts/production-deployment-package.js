@@ -3,10 +3,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { spawnSync } = require("node:child_process");
-const {
-  buildProductionReleaseScopeReport,
-  loadDefaultAuthorities: loadProductionReleaseScopeAuthorities
-} = require("../src/platform/governance/production-release-scope");
 
 const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_OUTPUT = path.join(ROOT, "release", "production-deployment-package.json");
@@ -477,6 +473,10 @@ function postgresDeploymentTemplatesValid(root) {
 }
 
 function buildProductionDeploymentPackage(options = {}) {
+  const {
+    buildProductionReleaseScopeReport,
+    loadDefaultAuthorities: loadProductionReleaseScopeAuthorities
+  } = require("../src/platform/governance/production-release-scope");
   const root = options.root || ROOT;
   const strict = options.strict === true;
   const runtimeFiles = options.runtimeFiles || collectRuntimeFiles(root);

@@ -1,5 +1,78 @@
 # 工程治理路线图
 
+## OPS-060 无 Git 发布报告证据装配
+
+工作起点为 57210a5c 的本地叠加分支。T00 负责集成与发布报告验证，依据既有首发范围冻结 Accepted 决定，将部署报告读路径改为消费构建清单。
+
+对清单字节做独立 SHA-256 校验，并核对 releaseId、artifactDigest、冻结范围和当前部署文件。缺失、篡改或错绑时返回结构化阻断。现有报告汇总正常返回，其部署证据检查失败，生产继续 NO-GO。
+
+从仓库回归构建期原行为，在不含 Git 的合成运行环境核验 HTTP 授权、证据缺失和有效证据两条路径。回滚与受保护集成范围见生命周期台账。
+
+## 2026-10-30 TEST040/041台账收口与下一独立候选
+
+批准范围仅 `ROADMAP.md` 与 `config/lifecycle-governance.json`，来源 `USER-TEST040-TEST041-CLOSEOUT-NEXT-INDEPENDENT-PLAN-2026-10-30`。T00协调者单写，两个分析角色只读梳理，独审只读。新树 `process/t00-test040-test041-closeout-next-plan-20261030` 由 process:plan/create 从fresh origin/main@8537a15c259f42b34f60541fa8dec5b2495b4002建立；旧40a、ce冻结树与封存不改。当前实际本地.codex/config.toml不存在，角色按显式配置，不宣称继承或切换。
+
+冻结ce61622a9ccfc4144f74e82e42dece775f9cb3f4经PR379保护squash集成main8537a15c259f42b34f60541fa8dec5b2495b4002，同tree dd5bbeb646eb5eec75353266e321336a96ebd742、唯一parent CAF。新组合本地18项从头串行复验全部成功、零重试，full4151=4106pass+45环境skip；unit3720pass/45skip、integration386pass/0skip、smoke6pass。PR40987732797/main40989842447均attempt1九项success，两轮各自真实PG合同1+primary-live44零skip，Chromium60/13/3共76pass；Pages40989842425精确main/attempt1成功，仅静态预览。源/合并前/最终证据均独审，保护未降、无CIrerun。发布最终SHA256=4744daa53faacd714a890592d0d5f04befb7141e9c88f6289dd144700f3cd175，78本轮/149复验/12准备及旧失败中断链保留。
+
+仅按新组合与真实集成证据关闭TEST040原数字保护和TEST041五条测试侧补救交付；不将40a旧15门禁及两次full失败、ce旧full/API EADDRINUSE失败、91/2窄失败或诊断中断倒填为通过。历史根因未定，原risk保持open。45skip不是通过，独立PG/浏览器仅CI环境证据，不作专业或现场验收，轮次和重叠套件不累加。
+
+仅将TEST040/041限定任务记已关闭/已集成，追加两条新EVD和真实PR/CI引用，原需求、范围、测试、窄测/机制/受阻EVD及risk open均保留。原待实测/不假关闭/未推合等条款是当时阶段历史，当前以后续本节与真实发布证据为准。TEST040原40a门禁仍受阻，成功属于后续ce组合，不回填旧尝试。OPS040、SEC016、OPS059整条及专业DAG、三父Proposed、黄金场景、NO-GO不变。WIP仅TEST041释放，由3降2/5，不为凑推荐值启动工作。
+
+发布封存路径 `.codex-platform-evidence/test040-test041-publication-20261030/delivery-publication-final.json`；复验封存 `.codex-platform-evidence/test-stability-serial-recheck-20261029/recheck-final.json` SHA256=8837319fe46db0028224a25e0db094c36141a6880d9b906f99214118b6fd1783。本轮先重核完整78/149/12及历史失败中断链；这些旧结果不替本次两文件新树验证。
+
+本轮两文件自身须窄治理检查、源独审、冻结commit/tree、18项串行门禁和最终证据独审，未执行前不预填通过。失败即停、保留全部原件和真实中断/未知退出，不自动重试或重用旧门禁；冻结后改动重审重冻重验。推送合并、新片实施、前端/业务运行时、OPS059及生产仍另批，专业签署由用户协调。仅补三个已有Accepted ADR机器追踪，复核日期按原日期六个月设置为T00提醒，不代表新批准、有效期延长或专业签署。
+
+18项顺序：governance:lifecycle → repository:governance:verify → documentation-facts:verify → process:verify → routes:check → routes:test → architecture:test → process:test → platform:iterations:test → build → lint → typecheck → test:unit → test:integration → test:smoke → test:all → security:browser:verify → static:test。回滚本轮仅撤两文件增量，不撤已集成TEST040/041、不删除历史或风险。
+
+## SEC019-PENDING-PLAN-20261030
+
+**状态：高风险候选，待批准/未建设，approval.pending，testIds/evidenceIds空，不占WIP。** 本轮仅规划，未来前端源码实施仍另批；不创建候选域树。
+
+目标：修复治理驾驶舱顶层摘要的五处字符串到HTML渲染边界，采用既有DOM/textContent/replaceChildren与Safe URL端口，保留交互与统计。静态源码显示渲染问题，尚未实测恶意脚本，不把发现描述为已验证XSS。采用Accepted浏览器安全分批迁移、Safe URL与Playwright隔离ADR；不新建架构/存储/协议，不提高CSP enforcement。
+
+准确五函数：`renderApplications`、`renderTemplates`、`renderRisks`、`renderActions`、`renderFilterOptions`；数据仅顶层 `summary.applications/risks/openActions`。筛选器先执行且复用应用id/name，是本片必要第五入口。`riskDrilldowns`、`jurisdictionScope`、`actionClosureTrend` 三派生子树及其他遗留sink继续开放，不能宣称整summary或同源业务字段全链可信。
+
+未来准确17文件（不构成本轮写权）：
+
+1. `health-dashboard.js`
+2. `test/e2e/health-dashboard-summary-trusted-rendering.spec.js`
+3. `browser-security-policy.json`
+4. `test/browser-security-policy.test.js`
+5. `test/playwright-e2e-isolation.test.js`
+6. `ROADMAP.md`
+7. `config/lifecycle-governance.json`
+8. `ENGINEERING_GOVERNANCE.md`
+9. `CURRENT_ARCHITECTURE.md`
+10. `MODULE_MAP.md`
+11. `DATA_MODEL.md`
+12. `API_MAP.md`
+13. `DEPENDENCY_MAP.md`
+14. `TECH_DEBT.md`
+15. `ARCHITECTURE.md`
+16. `docs/adr/README.md`
+17. `docs/adr/2026-08-23-playwright-e2e-isolation-and-browser-policy.md`
+
+单写交接：T02只写列表前两文件；冻结领域差异及专项实证后由T00接收，T00顺序单写其余15文件清单/断言/当前事实/治理，禁止交叉并写同文件。OPS031历史范围已释放，TEST040/041此轮仅本地收口；须本轮metadata真实集成main、未来高风险PLAN另获批准，再核fresh main/WIP与Accepted范围并按实际批准日建T02树。
+
+测试计划固定新增3个Playwright顶层用例/3组（场景矩阵含五容器，不将循环或断言数冒充独立测试数）：
+
+1. A: malicious top-level application id/name/template fields, risk text and action text enter the actual authenticated synthetic summary response and complete page lifecycle; verify inert visible text, no injected elements/event behavior/pageerror in all five containers; keep action.applicationId exactly matching an application so filtering cannot hide the target
+2. B: legitimate application/action links retain the existing HealthBrowserSafeUrl binding and navigation; javascript/data/unapproved cross-origin entries have no navigable href; retain positional mapping and one binding per intended link
+3. C: empty arrays, default filter, counts/order/status and repeated filter/reset rendering within the same summary; preserve the existing ready flag behavior without adding unsupported hot-summary refresh semantics
+
+通过commission合成登录和真实 `/api/health-dashboard/summary` 响应schema，route.fetch后仅克隆修改顶层三数组并fulfill；不直调目标函数、不跳过过滤初始化。恶意action与application的ID必须精确对应，避免测试因筛选隐藏攻击行。Safe URL端口、权限/接口、计数/状态/顺序与既有ready语义保持。
+
+未来先基线、新测试真实RED，再五函数最小DOM修正/GREEN；截断/既有安全断言原来已正确时不伪造RED。完成专项、既有静态摘要、安全清单及硬断言、隔离分区/文档事实、完整三套E2E、源独审、冻结及18串行门禁/最终独审。新增用例需同步九文档当前数量与两项锁定断言，当前实际数量不改写。计划e2eFacts为 `{root:63,resident:13,pwa:3,total:79,specFiles:25}`，基线 `{root:60,resident:13,pwa:3,total:76,specFiles:24}`，以实施当日实际 `--list` 核准，非本轮实测结果。
+
+风险清单仅预期净减五个HTML occurrence：本资产51→46，全DOM HTML783→778、P0789→784、总831→826、dom-inner-html781→776；必须由实际scanner确认。重算本资产HTML fingerprint及sourceRevision，P1style3、其fingerprint与其他资产/类型不变，禁止删除置换别处换绿。文档当前事实从权威派生，旧陈旧全局test/spec数字不能盲加一；历史状态段继续保存。
+
+回滚：Before integration, reverse only this candidate's complete seventeen-file delta; after future publication prepare a reviewed revert PR under applicable authorization. Restore DOM code, matching previous verified risk fingerprint/counts and associated current E2E facts together, retain tests/evidence history and fail-closed policy; no database/schema rollback
+
+完成只证明获批五点净减、行为保真及该切片验证集成；不关闭SEC004整体债务、三派生子树、专业/托管/现场或生产风险。需第18文件/第六渲染点、API/授权/schema/共享端口/CSP/CI变化时留证停止扩围另批。OBS01–08与GS03 S01–S09不消费或互认，OPS040/SEC016/OPS059及六域NO-GO保持，专业用户协调。
+
+以下为既往实施与候选阶段历史，保留原文；当前TEST040/041收口状态以上方真实集成证据为准。
+
+
 ## TEST041-IMPLEMENTATION-20261028
 
 最新修订事实：前版review-fix-narrow真实93项91pass/2fail/零skip：原SLA connect EADDRINUSE49163、新origin立即rebind listen EACCES49195，原件SHA=d88de385140b65cb88baa5cc410fb68e35c29e7611fd62777323343fd6e89f5c保留。后续TCP快照只是稍后观察，不能倒推历史端口占用、耗尽或代理根因；未改LanternSvc/系统/无关进程，原SLA EADDRINUSE仍未确定原因。 新增回归已据单次受控证据去掉关闭后立即重绑端口的OS假定，改为同一listener保持open，仅退休idle连接；旧fetch第二POST复用已退休socket而ECONNRESET，新独立连接7请求7连接成功，固定1组/模式零重放，不认定历史根因。修订回归真实RED5项3pass/2fail（旧两业务及截断拒绝保持pass），恢复当前独立连接后两文件25pass/零skip；原18+2业务test body及TEST040保护不改。修订后联合93、源独审、冻结与新全18门禁必须另行实际执行，不能复用此前93、旧15或单独诊断。 专业签署由用户协调，推合/OPS059/生产仍另批，任务不关闭，风险不销项。下方初次修复和登记阶段保留历史。
